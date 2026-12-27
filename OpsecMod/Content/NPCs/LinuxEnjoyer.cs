@@ -47,5 +47,5 @@ public class LinuxEnjoyer : ModNPC
         if (firstButton) shop = "Shop";
     }
     public override void AddShops()
-        => new NPCShop(Type, "Shop").Add<DebianInstallationMediaStick>().Register();
+        => new NPCShop(Type, "Shop").Add<DebianInstallationMediaStick>().Add<ArchLinuxBar>().Register();
 }

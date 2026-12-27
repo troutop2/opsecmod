@@ -1,5 +1,6 @@
 using OpsecMod.Content.NPCs;
 using OpsecMod.Content.Tiles;
+using OpsecMod.Content.Items;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -68,7 +69,7 @@ public class ExpansionWorldSystem : ModSystem
                     System.Math.Min(Main.maxTilesX - 50, preferredX + 501));
             int y = WorldGen.genRand.Next(55, System.Math.Max(56, maxY));
             bool clear = true;
-            for (int xx = x - 39; xx <= x + 39 && clear; xx++)
+            for (int xx = x - 45; xx <= x + 39 && clear; xx++)
             for (int yy = y - 29; yy <= y + 16; yy++)
                 if (Main.tile[xx, yy].HasTile) { clear = false; break; }
             if (!clear) continue;
@@ -94,6 +95,28 @@ public class ExpansionWorldSystem : ModSystem
 
         PlaceObjectTiles(cx - 3, floor - 2, 2, 2, ModContent.TileType<MXLinuxSourceTile>());
         PlaceObjectTiles(cx + 1, floor - 2, 3, 2, ModContent.TileType<SourceForgeTile>());
+        int chest = WorldGen.PlaceChest(cx + 6, floor - 1, (ushort)TileID.Containers);
+        if (chest >= 0)
+        {
+            Main.chest[chest].item[0].SetDefaults(ModContent.ItemType<ArchLinuxBar>());
+            Main.chest[chest].item[0].stack = WorldGen.genRand.Next(2, 6);
+        }
+        GenerateRopeAccess(cx - 38, floor);
+    }
+
+    private static void GenerateRopeAccess(int x, int islandFloor)
+    {
+        int ground = islandFloor + 18;
+        while (ground < (int)Main.worldSurface + 100 && !WorldGen.SolidTile(x, ground))
+            ground++;
+        if (ground >= (int)Main.worldSurface + 100) return;
+        int platformY = ground - 2;
+        for (int dx = -2; dx <= 1; dx++)
+            WorldGen.PlaceTile(x + dx, islandFloor, TileID.Platforms, mute: true, forced: true);
+        for (int dx = -4; dx <= 4; dx++)
+            WorldGen.PlaceTile(x + dx, platformY, TileID.Platforms, mute: true, forced: true);
+        for (int y = islandFloor - 1; y < platformY; y++)
+            WorldGen.PlaceTile(x, y, TileID.Rope, mute: true, forced: true);
     }
 
     private static void PlaceObjectTiles(int x, int y, int width, int height, int type)

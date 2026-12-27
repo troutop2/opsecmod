@@ -1,4 +1,4 @@
 author = troutop2
 displayName = OPSEC Joke Mod
-version = 1.1.0
-description = A small Linux and BSD themed joke mod.
+version = 1.2.0
+description = Linux sky mountains, Arch armor, and a Proton VPN boss.

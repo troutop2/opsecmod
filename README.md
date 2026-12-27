@@ -9,6 +9,11 @@ A small tModLoader 1.4.4 joke mod featuring Linux and BSD characters.
 - **Git Ore** generates in underground stone. Smelt three ore at a Source Forge into one Sourceforge Ingot.
 - Craft another Source Forge at a work bench with ten ingots and twenty stone blocks.
 - The Linux Enjoyer appears near world spawn when a newly generated world is first entered.
+- MX islands have rope access from ground-level platforms and chests containing Arch Linux Bars.
+- The Linux Enjoyer sells Arch Linux Bars for 40 silver each. Craft the Arch armor at a Source Forge.
+- The full Arch set releases blue particles with a 5-damage-per-tick aura. The Hellmet boosts magic damage and mana.
+- MX islands spawn BSD Glazers and OPSEC Minions. Minions have 200 health, throw Mullvad projectiles, and drop Mullvad Fragments.
+- Breaking an MX Linux Source Block summons Proton VPN. Its screen cover becomes more opaque as it approaches.
 
 The new world generation applies to newly created worlds. Existing worlds retain their original terrain.
 
