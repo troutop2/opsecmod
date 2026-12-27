@@ -1,0 +1,9 @@
+/Example mod/
+/modfiles/
+/art/
+**/bin/
+**/obj/
+.vs/
+*.user
+*.tmod
+/.tml-build/

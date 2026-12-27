@@ -1,0 +1,14 @@
+Mods: {
+  OpsecMod: {
+    Items: {
+      DebianInstallationMediaStick: {
+        DisplayName: Debian installation media stick
+        Tooltip: ""
+      }
+    }
+    NPCs: {
+      LinuxEnjoyer.DisplayName: Linux enjoyer
+      BSDGlazer.DisplayName: BSD glazer
+    }
+  }
+}

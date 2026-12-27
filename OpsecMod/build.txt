@@ -1,0 +1,4 @@
+author = troutop2
+displayName = OPSEC Joke Mod
+version = 1.0.0
+description = A small Linux and BSD themed joke mod.
