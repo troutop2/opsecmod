@@ -2,9 +2,15 @@
 
 A small tModLoader 1.4.4 joke mod featuring Linux and BSD characters.
 
-- **Debian installation media stick** is a basic melee swing item.
+- **Debian Installation Media Stick** costs 50 silver, deals 15 melee damage, and fires a homing Debian missile on each swing.
 - **Linux enjoyer** moves into a valid house and sells the stick.
 - **BSD glazer** appears on the surface at night, uses contact attacks, and drops approximately one silver in coins.
+- New worlds generate two **MX Linux** sky mountains. Each contains an MX Linux Source Block and a Source Forge.
+- **Git Ore** generates in underground stone. Smelt three ore at a Source Forge into one Sourceforge Ingot.
+- Craft another Source Forge at a work bench with ten ingots and twenty stone blocks.
+- The Linux Enjoyer appears near world spawn when a newly generated world is first entered.
+
+The new world generation applies to newly created worlds. Existing worlds retain their original terrain.
 
 ## Build
 

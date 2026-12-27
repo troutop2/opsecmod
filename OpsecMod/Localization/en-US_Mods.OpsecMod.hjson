@@ -1,14 +1,37 @@
-Mods: {
-  OpsecMod: {
-    Items: {
-      DebianInstallationMediaStick: {
-        DisplayName: Debian installation media stick
-        Tooltip: ""
-      }
-    }
-    NPCs: {
-      LinuxEnjoyer.DisplayName: Linux enjoyer
-      BSDGlazer.DisplayName: BSD glazer
+Items: {
+  DebianInstallationMediaStick: {
+    DisplayName: Debian Installation Media Stick
+    Tooltip: "Fires a homing Debian missile on swing"
+  }
+  GitOre.DisplayName: Git Ore
+  MXLinuxSourceBlock.DisplayName: MX Linux Source Block
+  SourceForge.DisplayName: Source Forge
+  SourceforgeIngot.DisplayName: Sourceforge Ingot
+}
+
+NPCs: {
+  BSDGlazer.DisplayName: B S D Glazer
+  LinuxEnjoyer: {
+    DisplayName: Linux Enjoyer
+    TownNPCMood: {
+      Content: I am content.
+      NoHome: I hate not having a home.
+      FarFromHome: I hate being so far from home.
+      LoveSpace: I love having so much space.
+      DislikeCrowded: I dislike how crowded I am.
+      HateCrowded: I hate how crowded I am.
+      LikeNPC_Princess: I like {NPCName}.
+      Princess_LovesNPC: I like {NPCName}.
     }
   }
 }
+
+Tiles: {
+  MXStone.MapEntry: MX Stone
+  GitOreTile.MapEntry: Git Ore
+  MXLinuxSourceTile.MapEntry: MX Linux Source Block
+  SourceForgeTile.MapEntry: Source Forge
+}
+
+Biomes.MXLinuxBiome.DisplayName: MX Linux Mountains
+Projectiles.DebianMissile.DisplayName: Debian Missile
