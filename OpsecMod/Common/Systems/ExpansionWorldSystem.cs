@@ -233,6 +233,10 @@ public class ExpansionWorldSystem : ModSystem
 
         PlaceObjectTiles(cx - 1, floor - 2, 2, 2, ModContent.TileType<MXLinuxSourceTile>());
         PlaceObjectTiles(cx + 4, floor - 2, 3, 2, ModContent.TileType<SourceForgeTile>());
+        PlaceObjectTiles(cx - 36, floor - 2, 3, 2, ModContent.TileType<MXLaboratoryConsole>());
+        for (int dx = -40; dx <= -28; dx++)
+        for (int dy = -5; dy <= -1; dy++)
+            Main.tile[cx + dx, floor + dy].WallType = WallID.GrayBrick;
         foreach (int offset in new[] { -12, 12, 17 })
         {
             int chest = WorldGen.PlaceChest(cx + offset, floor - 1, (ushort)TileID.Containers);

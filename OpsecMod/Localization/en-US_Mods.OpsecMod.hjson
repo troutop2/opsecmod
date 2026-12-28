@@ -1,8 +1,24 @@
 Items: {
-  ProtonCore.DisplayName: Proton Core
-  ProtonShield.DisplayName: Proton Shield
-  ProtonStaff.DisplayName: Proton Staff
-  ProtonWings.DisplayName: Proton Wings
+	ProtonCore: {
+		DisplayName: Proton Core
+		Tooltip: ""
+	}
+
+	ProtonShield: {
+		DisplayName: Proton Shield
+		Tooltip: ""
+	}
+
+	ProtonStaff: {
+		DisplayName: Proton Staff
+		Tooltip: ""
+	}
+
+	ProtonWings: {
+		DisplayName: Proton Wings
+		Tooltip: ""
+	}
+
 	DebianInstallationMediaStick: {
 		DisplayName: Debian Installation Media Stick
 		Tooltip: Fires a homing Debian missile on swing
@@ -52,6 +68,56 @@ Items: {
 		DisplayName: Mullvad Fragment
 		Tooltip: ""
 	}
+
+	ArchLinuxBow: {
+		DisplayName: Arch Linux Bow
+		Tooltip: ""
+	}
+
+	DistributionAltarItem: {
+		DisplayName: Distribution Altar Item
+		Tooltip: ""
+	}
+
+	FedoraStaff: {
+		DisplayName: Fedora Staff
+		Tooltip: ""
+	}
+
+	GentooGreatsword: {
+		DisplayName: Gentoo Greatsword
+		Tooltip: ""
+	}
+
+	GentooSummon: {
+		DisplayName: Gentoo Summon
+		Tooltip: ""
+	}
+
+	KernelBreaker: {
+		DisplayName: Kernel Breaker
+		Tooltip: ""
+	}
+
+	NixChestItem: {
+		DisplayName: Nix Chest Item
+		Tooltip: ""
+	}
+
+	TorSummon: {
+		DisplayName: Tor Summon
+		Tooltip: ""
+	}
+
+	UbuntuBoots: {
+		DisplayName: Ubuntu Boots
+		Tooltip: ""
+	}
+
+	WindowsUpdateSummon: {
+		DisplayName: Windows Update Summon
+		Tooltip: ""
+	}
 }
 
 NPCs: {
@@ -73,6 +139,16 @@ NPCs: {
 			Princess_LovesNPC: I like {NPCName}.
 		}
 	}
+
+	DistroHopper.DisplayName: Distro Hopper
+	GentooCompilerBoss.DisplayName: Gentoo Compiler Boss
+	LinuxPenguin.DisplayName: Linux Penguin
+	NixOSWizard.DisplayName: Nix O S Wizard
+	SmallUbuntuSlime.DisplayName: Small Ubuntu Slime
+	SystemdSkeleton.DisplayName: Systemd Skeleton
+	TorBrowserBoss.DisplayName: Tor Browser Boss
+	UbuntuSlime.DisplayName: Ubuntu Slime
+	WindowsUpdateBoss.DisplayName: Windows Update Boss
 }
 
 Tiles: {
@@ -80,6 +156,12 @@ Tiles: {
 	GitOreTile.MapEntry: Git Ore
 	MXLinuxSourceTile.MapEntry: MX Linux Source Block
 	SourceForgeTile.MapEntry: Source Forge
+	DistributionAltar.MapEntry: Distribution Altar
+	MXLaboratoryConsole.MapEntry: M X Laboratory Console
+	MXLaboratoryPanel.MapEntry: M X Laboratory Panel
+	NixBrick.MapEntry: Nix Brick
+	NixChest.MapEntry: Nix Chest
+	NixStone.MapEntry: Nix Stone
 }
 
 Biomes: {
@@ -93,4 +175,12 @@ Projectiles: {
 	DebianMissile.DisplayName: Debian Missile
 	MullvadProjectile.DisplayName: Mullvad
 	ArchParticleAura.DisplayName: Arch Particles
+	ArchArrowSplit.DisplayName: Arch Arrow Split
+	CompilerPart.DisplayName: Compiler Part
+	FedoraProjectile.DisplayName: Fedora Projectile
+	GentooWave.DisplayName: Gentoo Wave
+	NixOSBolt.DisplayName: Nix O S Bolt
+	ProtonStaffProjectile.DisplayName: Proton Staff Projectile
+	TorPortal.DisplayName: Tor Portal
+	UpdatePopup.DisplayName: Update Popup
 }

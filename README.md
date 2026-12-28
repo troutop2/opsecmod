@@ -19,12 +19,20 @@ The new world generation applies to newly created worlds. Existing worlds retain
 
 MX mountains now span roughly 220 tiles. Existing MX islands receive enemy replenishment when detected, while the larger terrain generates in new worlds.
 
-## v1.3 groundwork
+## v1.3 content
 
-Proton drops cores used to craft a shield, staff and wings at the Source Forge. These items use temporary sprites and provisional stats. See [the sprite handoff](docs/v1.3-sprites.md) for replacement paths and the remaining ideas.
+Proton drops cores used to craft a shield, staff and wings at the Source Forge.
+
+- Gentoo Greatsword, Fedora Staff, Ubuntu Boots, Kernel Breaker and Arch Linux Bow have crafting recipes at the Source Forge.
+- NixOS Wizards, Ubuntu Slimes, Distro Hoppers and Systemd Skeletons spawn in the world. Slimes split when defeated.
+- Tor Browser, Gentoo Compiler and Windows Update are summonable bosses with escalating attacks.
+- Underground Nix ruins contain chests. Surface Distribution Altars craft boss summons, and new MX islands contain laboratory consoles.
+- Linux Penguins wander snowy regions.
+
+World structures generate in new worlds. Recipes, stats and pixel art are provisional. See [the sprite guide](docs/v1.3-sprites.md).
 
 ## Build
 
 Copy the `OpsecMod` folder into tModLoader's `ModSources` directory, then use **Workshop → Develop Mods → Build + Reload**.
 
-The sprites use the supplied character art. The item sprite is an original drawing. The source template and unused original art are excluded from the repository.
+Earlier character sprites use supplied art. The v1.3 sprites are generated locally with the included art script. The source template and unused original art are excluded from the repository.
