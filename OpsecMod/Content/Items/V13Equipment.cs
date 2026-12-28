@@ -23,8 +23,8 @@ public class GentooGreatsword : ModItem
         Item.shoot = ModContent.ProjectileType<GentooWave>();
         Item.shootSpeed = 8;
     }
-    public override void AddRecipes() => CreateRecipe().AddIngredient<SourceforgeIngot>(8)
-        .AddIngredient<MullvadFragment>(4).AddTile<SourceForgeTile>().Register();
+    public override void AddRecipes() => CreateRecipe().AddIngredient<GentooAlloy>(8)
+        .AddTile<SourceForgeTile>().Register();
 }
 public class FedoraStaff : ModItem
 {

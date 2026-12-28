@@ -33,6 +33,18 @@ public class NixBrick : V13SolidTile
 }
 public class MXLaboratoryPanel : V13SolidTile { }
 
+public class NixCrystalTile : ModTile
+{
+    public override void SetStaticDefaults()
+    {
+        Main.tileFrameImportant[Type] = true;
+        TileObjectData.newTile.CopyFrom(TileObjectData.Style1x1);
+        TileObjectData.addTile(Type);
+        RegisterItemDrop(ModContent.ItemType<NixCrystal>());
+        AddMapEntry(new Color(145, 95, 230), CreateMapEntryName());
+    }
+}
+
 public class MXLaboratoryConsole : ModTile
 {
     public override void SetStaticDefaults()

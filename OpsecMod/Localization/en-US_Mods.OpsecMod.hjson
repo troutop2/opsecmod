@@ -1,4 +1,79 @@
 Items: {
+	NixCrystal: {
+		DisplayName: Nix Crystal
+		Tooltip: ""
+	}
+
+	NixCrown: {
+		DisplayName: Nix Crown
+		Tooltip: ""
+	}
+
+	NixStaff: {
+		DisplayName: Nix Staff
+		Tooltip: ""
+	}
+
+	NixCompass: {
+		DisplayName: Nix Compass
+		Tooltip: ""
+	}
+
+	GitPickaxe: {
+		DisplayName: Git Pickaxe
+		Tooltip: ""
+	}
+
+	GentooAlloy: {
+		DisplayName: Gentoo Alloy
+		Tooltip: ""
+	}
+
+	GentooRepeater: {
+		DisplayName: Gentoo Repeater
+		Tooltip: ""
+	}
+
+	GentooPickaxe: {
+		DisplayName: Gentoo Pickaxe
+		Tooltip: ""
+	}
+
+	DebianHelmet: {
+		DisplayName: Debian Helmet
+		Tooltip: ""
+	}
+
+	DebianChestplate: {
+		DisplayName: Debian Chestplate
+		Tooltip: ""
+	}
+
+	DebianLeggings: {
+		DisplayName: Debian Leggings
+		Tooltip: ""
+	}
+
+	GentooHelmet: {
+		DisplayName: Gentoo Helmet
+		Tooltip: ""
+	}
+
+	GentooChestplate: {
+		DisplayName: Gentoo Chestplate
+		Tooltip: ""
+	}
+
+	GentooLeggings: {
+		DisplayName: Gentoo Leggings
+		Tooltip: ""
+	}
+
+	NixRobes: {
+		DisplayName: Nix Robes
+		Tooltip: ""
+	}
+
 	ProtonCore: {
 		DisplayName: Proton Core
 		Tooltip: ""
@@ -90,7 +165,7 @@ Items: {
 	}
 
 	GentooSummon: {
-		DisplayName: Gentoo Summon
+		DisplayName: Compiler Core
 		Tooltip: ""
 	}
 
@@ -121,6 +196,14 @@ Items: {
 }
 
 NPCs: {
+	NixOSWizardKing.DisplayName: Nix O S Wizard King
+	NixWizardClone.DisplayName: Nix Wizard Clone
+	PackageSlime.DisplayName: Package Slime
+	NixGuardian.DisplayName: Nix Guardian
+	NixMimic.DisplayName: Nix Mimic
+	MullvadDrone.DisplayName: Mullvad Drone
+	MXGuardian.DisplayName: M X Guardian
+	CompilerDrone.DisplayName: Compiler Drone
 	BSDGlazer.DisplayName: B S D Glazer
 	OpsecMinion.DisplayName: OPSEC Minion
 	ProtonVPNBoss.DisplayName: Proton VPN
@@ -152,6 +235,7 @@ NPCs: {
 }
 
 Tiles: {
+	NixCrystalTile.MapEntry: Nix Crystal
 	MXStone.MapEntry: MX Stone
 	GitOreTile.MapEntry: Git Ore
 	MXLinuxSourceTile.MapEntry: MX Linux Source Block
@@ -172,6 +256,8 @@ Biomes: {
 }
 
 Projectiles: {
+	NixStaffBolt.DisplayName: Nix Bolt
+	ProtonHostileBolt.DisplayName: Proton Bolt
 	DebianMissile.DisplayName: Debian Missile
 	MullvadProjectile.DisplayName: Mullvad
 	ArchParticleAura.DisplayName: Arch Particles

@@ -1,6 +1,8 @@
 using Microsoft.Xna.Framework;
+using OpsecMod.Content.Items;
 using OpsecMod.Content.Projectiles;
 using Terraria;
+using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -102,6 +104,8 @@ public class NixOSWizard : V13Creature
     }
     public override float SpawnChance(NPCSpawnInfo s)
         => s.SpawnTileY > Main.rockLayer && !s.PlayerInTown ? 0.035f : 0f;
+    public override void ModifyNPCLoot(NPCLoot loot)
+        => loot.Add(ItemDropRule.Common(ModContent.ItemType<NixCrystal>(), 2, 1, 3));
 }
 public class LinuxPenguin : V13Creature
 {

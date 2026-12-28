@@ -59,6 +59,8 @@ public class GentooSummon : V13Summon
 {
     protected override int BossType => ModContent.NPCType<GentooCompilerBoss>();
     protected override int MaterialType => ModContent.ItemType<ArchLinuxBar>();
+    public override void AddRecipes() => CreateRecipe().AddIngredient<ArchLinuxBar>(8)
+        .AddIngredient<ProtonCore>(3).AddTile<SourceForgeTile>().Register();
 }
 public class WindowsUpdateSummon : V13Summon
 {

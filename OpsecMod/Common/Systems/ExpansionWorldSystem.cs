@@ -14,9 +14,9 @@ namespace OpsecMod.Common.Systems;
 
 public class ExpansionWorldSystem : ModSystem
 {
-    private const int IslandRadius = 110;
-    private const int MountainHeight = 65;
-    private const int IslandDepth = 30;
+    private const int IslandRadius = 160;
+    private const int MountainHeight = 85;
+    private const int IslandDepth = 38;
     private readonly List<Point> islands = new();
     private bool pendingEnjoyer;
     private bool populateIslands;
@@ -84,13 +84,25 @@ public class ExpansionWorldSystem : ModSystem
         return false;
     }
 
+    public bool TryGetNearestIsland(Vector2 position, out Point nearest)
+    {
+        nearest = default;
+        float distance = float.MaxValue;
+        foreach (Point p in islands)
+        {
+            float d = Vector2.DistanceSquared(position, new Vector2(p.X, p.Y));
+            if (d < distance) { distance = d; nearest = p; }
+        }
+        return distance < float.MaxValue;
+    }
+
     public override void PostUpdateWorld()
     {
         if (!discovered) DiscoverExistingIslands();
         if (populateIslands)
         {
             populateIslands = false;
-            foreach (Point p in islands) PopulateIsland(p, 20);
+            foreach (Point p in islands) PopulateIsland(p, 32);
         }
         if (++refillTimer >= 600)
         {
@@ -102,7 +114,7 @@ public class ExpansionWorldSystem : ModSystem
                     if (System.Math.Abs(player.Center.X / 16f - p.X) < IslandRadius + 60 &&
                         System.Math.Abs(player.Center.Y / 16f - p.Y) < MountainHeight + 50)
                         nearby = true;
-                if (nearby) PopulateIsland(p, 12);
+                if (nearby) PopulateIsland(p, 20);
             }
         }
         if (!pendingEnjoyer) return;
@@ -145,7 +157,7 @@ public class ExpansionWorldSystem : ModSystem
                 count++;
         for (int attempt = 0; count < target && attempt < 200; attempt++)
         {
-            int x = center.X + Main.rand.Next(-85, 86);
+            int x = center.X + Main.rand.Next(-135, 136);
             if (System.Math.Abs(x - center.X) < 20) continue;
             int y = center.Y - MountainHeight - 5;
             while (y < center.Y + 5 && !WorldGen.SolidTile(x, y)) y++;
@@ -197,11 +209,11 @@ public class ExpansionWorldSystem : ModSystem
         for (int attempt = 0; attempt < 1200; attempt++)
         {
             int x = attempt == 0 ? preferredX :
-                WorldGen.genRand.Next(System.Math.Max(130, preferredX - 800),
-                    System.Math.Min(Main.maxTilesX - 130, preferredX + 801));
-            int y = WorldGen.genRand.Next(95, System.Math.Max(96, maxY));
+                WorldGen.genRand.Next(System.Math.Max(190, preferredX - 800),
+                    System.Math.Min(Main.maxTilesX - 190, preferredX + 801));
+            int y = WorldGen.genRand.Next(115, System.Math.Max(116, maxY));
             bool clear = true;
-            for (int xx = x - 120; xx <= x + 115 && clear; xx++)
+            for (int xx = x - IslandRadius - 10; xx <= x + IslandRadius + 5 && clear; xx++)
             for (int yy = y - MountainHeight - 12; yy <= y + IslandDepth + 5; yy++)
                 if (Main.tile[xx, yy].HasTile) { clear = false; break; }
             if (!clear) continue;
@@ -237,6 +249,27 @@ public class ExpansionWorldSystem : ModSystem
         for (int dx = -40; dx <= -28; dx++)
         for (int dy = -5; dy <= -1; dy++)
             Main.tile[cx + dx, floor + dy].WallType = WallID.GrayBrick;
+        // Upper laboratory rooms and connecting shafts.
+        for (int dx = -78; dx <= -46; dx++)
+        for (int dy = -24; dy <= -10; dy++)
+        {
+            Tile t = Main.tile[cx + dx, floor + dy];
+            t.ClearTile();
+            t.WallType = WallID.GrayBrick;
+        }
+        for (int dx = -51; dx <= -47; dx++)
+        for (int dy = -10; dy <= -1; dy++) Main.tile[cx + dx, floor + dy].ClearTile();
+        PlaceObjectTiles(cx - 70, floor - 11, 3, 2, ModContent.TileType<MXLaboratoryConsole>());
+        for (int dx = 30; dx <= 65; dx++)
+        for (int dy = -30; dy <= -17; dy++)
+        {
+            Tile t = Main.tile[cx + dx, floor + dy];
+            t.ClearTile();
+            t.WallType = WallID.GrayBrick;
+        }
+        for (int dx = 33; dx <= 37; dx++)
+        for (int dy = -17; dy <= -1; dy++) Main.tile[cx + dx, floor + dy].ClearTile();
+        PlaceObjectTiles(cx + 53, floor - 18, 3, 2, ModContent.TileType<MXLaboratoryConsole>());
         foreach (int offset in new[] { -12, 12, 17 })
         {
             int chest = WorldGen.PlaceChest(cx + offset, floor - 1, (ushort)TileID.Containers);

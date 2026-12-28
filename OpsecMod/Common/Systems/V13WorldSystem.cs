@@ -16,8 +16,8 @@ public class V13WorldSystem : ModSystem
 
     private static void GenerateRuin()
     {
-        const int width = 28, height = 14;
-        for (int attempt = 0; attempt < 500; attempt++)
+        const int width = 56, height = 20;
+        for (int attempt = 0; attempt < 1500; attempt++)
         {
             int x = WorldGen.genRand.Next(150, Main.maxTilesX - 150);
             int y = WorldGen.genRand.Next((int)Main.rockLayer + 30, Main.UnderworldLayer - 70);
@@ -26,7 +26,8 @@ public class V13WorldSystem : ModSystem
             for (int dy = 0; dy < height; dy++)
             {
                 Tile t = Main.tile[x + dx, y + dy];
-                if (t.LiquidAmount > 0 || (t.HasTile && t.TileType != TileID.Stone && t.TileType != TileID.Dirt))
+                if (t.LiquidAmount > 0 || (t.HasTile && t.TileType != TileID.Stone &&
+                    t.TileType != TileID.Dirt && t.TileType != ModContent.TileType<GitOreTile>()))
                 { safe = false; break; }
             }
             if (!safe) continue;
@@ -36,20 +37,30 @@ public class V13WorldSystem : ModSystem
                 Tile t = Main.tile[x + dx, y + dy];
                 if (dx < 2 || dx >= width - 2 || dy < 2 || dy >= height - 2)
                     t.ResetToType((ushort)ModContent.TileType<NixStone>());
-                else if (dy == height - 3)
+                else if (dy == height - 3 || (dx == 28 && dy < height - 7))
                     t.ResetToType((ushort)ModContent.TileType<NixBrick>());
                 else t.ClearTile();
                 t.WallType = WallID.Stone;
             }
-            int chestX = x + 6, chestY = y + height - 4;
-            if (WorldGen.PlaceObject(chestX, chestY, ModContent.TileType<NixChest>(), mute: true))
+            foreach (int offset in new[] { 6, 39 })
             {
-                int chest = Chest.FindChest(chestX, chestY - 1);
-                if (chest >= 0)
+                int chestX = x + offset, chestY = y + height - 4;
+                if (WorldGen.PlaceObject(chestX, chestY, ModContent.TileType<NixChest>(), mute: true))
                 {
-                    Main.chest[chest].item[0].SetDefaults(ModContent.ItemType<SourceforgeIngot>());
-                    Main.chest[chest].item[0].stack = WorldGen.genRand.Next(4, 9);
+                    int chest = Chest.FindChest(chestX, chestY - 1);
+                    if (chest >= 0)
+                    {
+                        Main.chest[chest].item[0].SetDefaults(ModContent.ItemType<NixCrystal>());
+                        Main.chest[chest].item[0].stack = WorldGen.genRand.Next(3, 7);
+                        Main.chest[chest].item[1].SetDefaults(ModContent.ItemType<SourceforgeIngot>());
+                        Main.chest[chest].item[1].stack = WorldGen.genRand.Next(2, 5);
+                    }
                 }
+            }
+            for (int dx = 3; dx < width - 3; dx += 5)
+            {
+                Tile t = Main.tile[x + dx, y + height - 4];
+                t.ResetToType((ushort)ModContent.TileType<NixCrystalTile>());
             }
             return;
         }

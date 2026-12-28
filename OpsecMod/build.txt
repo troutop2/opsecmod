@@ -1,4 +1,4 @@
 author = troutop2
 displayName = OPSEC Joke Mod
-version = 1.3.0
-description = Linux sky mountains, Arch armor, and a Proton VPN boss.
+version = 1.4.0
+description = Nix ruins, expanded MX islands, and Gentoo progression.
