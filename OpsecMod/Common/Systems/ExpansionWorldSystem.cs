@@ -1,6 +1,9 @@
 using OpsecMod.Content.NPCs;
 using OpsecMod.Content.Tiles;
 using OpsecMod.Content.Items;
+using System.Collections.Generic;
+using System.IO;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -11,9 +14,21 @@ namespace OpsecMod.Common.Systems;
 
 public class ExpansionWorldSystem : ModSystem
 {
+    private const int IslandRadius = 110;
+    private const int MountainHeight = 65;
+    private const int IslandDepth = 30;
+    private readonly List<Point> islands = new();
     private bool pendingEnjoyer;
+    private bool populateIslands;
+    private bool discovered;
+    private int refillTimer;
 
-    public override void ClearWorld() => pendingEnjoyer = false;
+    public override void ClearWorld()
+    {
+        pendingEnjoyer = populateIslands = discovered = false;
+        refillTimer = 0;
+        islands.Clear();
+    }
 
     public override void PostWorldGen()
     {
@@ -21,18 +36,135 @@ public class ExpansionWorldSystem : ModSystem
         GenerateIsland(Main.maxTilesX / 4);
         GenerateIsland(Main.maxTilesX * 3 / 4);
         pendingEnjoyer = true;
+        populateIslands = true;
+        discovered = true;
     }
 
-    public override void SaveWorldData(TagCompound tag) => tag["pendingLinuxEnjoyer"] = pendingEnjoyer;
-    public override void LoadWorldData(TagCompound tag) => pendingEnjoyer = tag.GetBool("pendingLinuxEnjoyer");
+    public override void SaveWorldData(TagCompound tag)
+    {
+        tag["pendingLinuxEnjoyer"] = pendingEnjoyer;
+        tag["populateMXIslands"] = populateIslands;
+        tag["mxIslandX"] = islands.ConvertAll(p => p.X);
+        tag["mxIslandY"] = islands.ConvertAll(p => p.Y);
+    }
+
+    public override void LoadWorldData(TagCompound tag)
+    {
+        pendingEnjoyer = tag.GetBool("pendingLinuxEnjoyer");
+        populateIslands = tag.GetBool("populateMXIslands");
+        discovered = tag.ContainsKey("mxIslandX");
+        islands.Clear();
+        if (!discovered) return;
+        var xs = tag.GetList<int>("mxIslandX");
+        var ys = tag.GetList<int>("mxIslandY");
+        for (int n = 0; n < System.Math.Min(xs.Count, ys.Count); n++)
+            islands.Add(new Point(xs[n], ys[n]));
+    }
+
+    public override void NetSend(BinaryWriter writer)
+    {
+        writer.Write(islands.Count);
+        foreach (Point p in islands) { writer.Write(p.X); writer.Write(p.Y); }
+    }
+
+    public override void NetReceive(BinaryReader reader)
+    {
+        islands.Clear();
+        int count = reader.ReadInt32();
+        for (int n = 0; n < count; n++) islands.Add(new Point(reader.ReadInt32(), reader.ReadInt32()));
+        discovered = true;
+    }
+
+    public bool IsNearIsland(Vector2 tilePosition)
+    {
+        foreach (Point p in islands)
+            if (System.Math.Abs(tilePosition.X - p.X) <= IslandRadius + 12 &&
+                tilePosition.Y >= p.Y - MountainHeight - 10 && tilePosition.Y <= p.Y + IslandDepth + 10)
+                return true;
+        return false;
+    }
 
     public override void PostUpdateWorld()
     {
+        if (!discovered) DiscoverExistingIslands();
+        if (populateIslands)
+        {
+            populateIslands = false;
+            foreach (Point p in islands) PopulateIsland(p, 20);
+        }
+        if (++refillTimer >= 600)
+        {
+            refillTimer = 0;
+            foreach (Point p in islands)
+            {
+                bool nearby = false;
+                foreach (Player player in Main.ActivePlayers)
+                    if (System.Math.Abs(player.Center.X / 16f - p.X) < IslandRadius + 60 &&
+                        System.Math.Abs(player.Center.Y / 16f - p.Y) < MountainHeight + 50)
+                        nearby = true;
+                if (nearby) PopulateIsland(p, 12);
+            }
+        }
         if (!pendingEnjoyer) return;
         pendingEnjoyer = false;
         int type = ModContent.NPCType<LinuxEnjoyer>();
         if (NPC.AnyNPCs(type)) return;
         NPC.NewNPC(new EntitySource_WorldEvent(), Main.spawnTileX * 16, Main.spawnTileY * 16, type);
+    }
+
+    private void DiscoverExistingIslands()
+    {
+        discovered = true;
+        ushort source = (ushort)ModContent.TileType<MXLinuxSourceTile>();
+        int limit = (int)(Main.worldSurface * 0.75);
+        for (int x = 45; x < Main.maxTilesX - 45; x++)
+        for (int y = 20; y < limit; y++)
+        {
+            Tile tile = Main.tile[x, y];
+            if (!tile.HasTile || tile.TileType != source || tile.TileFrameX != 0 || tile.TileFrameY != 0)
+                continue;
+            bool natural = false;
+            for (int dx = -12; dx <= 12 && !natural; dx++)
+            for (int dy = -8; dy <= 8; dy++)
+                if (Main.tile[x + dx, y + dy].HasTile &&
+                    Main.tile[x + dx, y + dy].TileType == ModContent.TileType<MXStone>())
+                { natural = true; break; }
+            if (natural) islands.Add(new Point(x + 1, y + 2));
+        }
+        if (Main.netMode == NetmodeID.Server) NetMessage.SendData(MessageID.WorldData);
+    }
+
+    private static void PopulateIsland(Point center, int target)
+    {
+        int count = 0;
+        int bsd = ModContent.NPCType<BSDGlazer>(), minion = ModContent.NPCType<OpsecMinion>();
+        foreach (NPC npc in Main.ActiveNPCs)
+            if ((npc.type == bsd || npc.type == minion) &&
+                System.Math.Abs(npc.Center.X / 16f - center.X) < IslandRadius + 12 &&
+                System.Math.Abs(npc.Center.Y / 16f - center.Y) < MountainHeight + IslandDepth + 10)
+                count++;
+        for (int attempt = 0; count < target && attempt < 200; attempt++)
+        {
+            int x = center.X + Main.rand.Next(-85, 86);
+            if (System.Math.Abs(x - center.X) < 20) continue;
+            int y = center.Y - MountainHeight - 5;
+            while (y < center.Y + 5 && !WorldGen.SolidTile(x, y)) y++;
+            if (y >= center.Y + 5 || !WorldGen.SolidTile(x, y)) continue;
+            Vector2 spawn = new(x * 16 + 8, y * 16 - 24);
+            if (Collision.SolidCollision(new Vector2(x * 16 - 8, y * 16 - 44), 32, 40)) continue;
+            bool occupied = false;
+            foreach (NPC npc in Main.ActiveNPCs)
+                if (Vector2.Distance(npc.Center, spawn) < 48f) occupied = true;
+            foreach (Player player in Main.ActivePlayers)
+                if (Vector2.Distance(player.Center, new Vector2(x * 16, y * 16)) < 400f)
+                    occupied = true;
+            if (occupied) continue;
+            int index = NPC.NewNPC(new EntitySource_WorldEvent(), x * 16 + 8, y * 16,
+                count % 2 == 0 ? bsd : minion);
+            if (index >= Main.maxNPCs) break;
+            Main.npc[index].netUpdate = true;
+            count++;
+        }
     }
 
     private static void GenerateGitOre()
@@ -57,51 +189,61 @@ public class ExpansionWorldSystem : ModSystem
         }
     }
 
-    private static void GenerateIsland(int preferredX)
+    private void GenerateIsland(int preferredX)
     {
-        int maxY = (int)(Main.worldSurface * 0.33);
+        int maxY = (int)(Main.worldSurface * 0.65);
         int cx = preferredX, floor = 0;
         // Find an empty rectangle in the sky, away from vanilla islands.
         for (int attempt = 0; attempt < 1200; attempt++)
         {
             int x = attempt == 0 ? preferredX :
-                WorldGen.genRand.Next(System.Math.Max(50, preferredX - 500),
-                    System.Math.Min(Main.maxTilesX - 50, preferredX + 501));
-            int y = WorldGen.genRand.Next(55, System.Math.Max(56, maxY));
+                WorldGen.genRand.Next(System.Math.Max(130, preferredX - 800),
+                    System.Math.Min(Main.maxTilesX - 130, preferredX + 801));
+            int y = WorldGen.genRand.Next(95, System.Math.Max(96, maxY));
             bool clear = true;
-            for (int xx = x - 45; xx <= x + 39 && clear; xx++)
-            for (int yy = y - 29; yy <= y + 16; yy++)
+            for (int xx = x - 120; xx <= x + 115 && clear; xx++)
+            for (int yy = y - MountainHeight - 12; yy <= y + IslandDepth + 5; yy++)
                 if (Main.tile[xx, yy].HasTile) { clear = false; break; }
             if (!clear) continue;
             cx = x;
             floor = y;
             break;
         }
-        if (floor == 0) return;
+        if (floor == 0)
+        {
+            ModContent.GetInstance<ExpansionWorldSystem>().Mod.Logger.Warn("Could not find room for an MX island.");
+            return;
+        }
 
         ushort stone = (ushort)ModContent.TileType<MXStone>();
-        for (int dx = -36; dx <= 36; dx++)
+        for (int dx = -IslandRadius; dx <= IslandRadius; dx++)
         {
-            float edge = 1f - System.Math.Abs(dx) / 37f;
-            int mountain = (int)(25 * System.Math.Pow(edge, 1.35));
-            int underside = (int)(13 * System.Math.Sqrt(edge));
+            float edge = 1f - System.Math.Abs(dx) / (IslandRadius + 1f);
+            float ridges = 1f + 0.10f * (float)System.Math.Sin(dx * 0.15) *
+                (1f - (float)System.Math.Abs(dx) / IslandRadius);
+            int mountain = (int)(MountainHeight * System.Math.Pow(edge, 1.25) * ridges);
+            int underside = (int)(IslandDepth * System.Math.Sqrt(edge));
             for (int dy = -mountain; dy <= underside; dy++)
                 Main.tile[cx + dx, floor + dy].ResetToType(stone);
         }
         // A walkable chamber and entrance through the western slope.
-        for (int dx = -37; dx <= 7; dx++)
-        for (int dy = -4; dy <= -1; dy++)
+        for (int dx = -IslandRadius; dx <= 20; dx++)
+        for (int dy = -5; dy <= -1; dy++)
             Main.tile[cx + dx, floor + dy].ClearTile();
 
-        PlaceObjectTiles(cx - 3, floor - 2, 2, 2, ModContent.TileType<MXLinuxSourceTile>());
-        PlaceObjectTiles(cx + 1, floor - 2, 3, 2, ModContent.TileType<SourceForgeTile>());
-        int chest = WorldGen.PlaceChest(cx + 6, floor - 1, (ushort)TileID.Containers);
-        if (chest >= 0)
+        PlaceObjectTiles(cx - 1, floor - 2, 2, 2, ModContent.TileType<MXLinuxSourceTile>());
+        PlaceObjectTiles(cx + 4, floor - 2, 3, 2, ModContent.TileType<SourceForgeTile>());
+        foreach (int offset in new[] { -12, 12, 17 })
         {
-            Main.chest[chest].item[0].SetDefaults(ModContent.ItemType<ArchLinuxBar>());
-            Main.chest[chest].item[0].stack = WorldGen.genRand.Next(2, 6);
+            int chest = WorldGen.PlaceChest(cx + offset, floor - 1, (ushort)TileID.Containers);
+            if (chest >= 0)
+            {
+                Main.chest[chest].item[0].SetDefaults(ModContent.ItemType<ArchLinuxBar>());
+                Main.chest[chest].item[0].stack = WorldGen.genRand.Next(2, 6);
+            }
         }
-        GenerateRopeAccess(cx - 38, floor);
+        islands.Add(new Point(cx, floor));
+        GenerateRopeAccess(cx - IslandRadius - 2, floor);
     }
 
     private static void GenerateRopeAccess(int x, int islandFloor)

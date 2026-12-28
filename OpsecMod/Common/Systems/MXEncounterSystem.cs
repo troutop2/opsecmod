@@ -12,7 +12,10 @@ public class MXSpawnRules : GlobalNPC
 {
     public override void EditSpawnPool(System.Collections.Generic.IDictionary<int, float> pool, NPCSpawnInfo spawnInfo)
     {
-        if (!ModContent.GetInstance<MXLinuxBiome>().IsBiomeActive(spawnInfo.Player) || spawnInfo.PlayerInTown)
+        if (!ModContent.GetInstance<MXLinuxBiome>().IsBiomeActive(spawnInfo.Player))
+            return;
+        if (!ModContent.GetInstance<ExpansionWorldSystem>().IsNearIsland(
+            new Vector2(spawnInfo.SpawnTileX, spawnInfo.SpawnTileY)))
             return;
         pool.Clear();
         pool[ModContent.NPCType<BSDGlazer>()] = 0.55f;
@@ -21,7 +24,7 @@ public class MXSpawnRules : GlobalNPC
 
     public override void EditSpawnRate(Player player, ref int spawnRate, ref int maxSpawns)
     {
-        if (ModContent.GetInstance<MXLinuxBiome>().IsBiomeActive(player) && player.townNPCs < 2)
+        if (ModContent.GetInstance<MXLinuxBiome>().IsBiomeActive(player))
         {
             spawnRate = Math.Min(spawnRate, 60);
             maxSpawns = Math.Max(maxSpawns, 10);

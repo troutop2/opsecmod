@@ -2,12 +2,17 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.GameContent.ItemDropRules;
+using OpsecMod.Content.Items;
 
 namespace OpsecMod.Content.NPCs;
 
 [AutoloadBossHead]
 public class ProtonVPNBoss : ModNPC
 {
+    public override void ModifyNPCLoot(NPCLoot loot)
+        => loot.Add(ItemDropRule.Common(ModContent.ItemType<ProtonCore>(), 1, 2, 4));
+
     public override void SetStaticDefaults()
     {
         Main.npcFrameCount[Type] = 1;

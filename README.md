@@ -17,6 +17,12 @@ A small tModLoader 1.4.4 joke mod featuring Linux and BSD characters.
 
 The new world generation applies to newly created worlds. Existing worlds retain their original terrain.
 
+MX mountains now span roughly 220 tiles. Existing MX islands receive enemy replenishment when detected, while the larger terrain generates in new worlds.
+
+## v1.3 groundwork
+
+Proton drops cores used to craft a shield, staff and wings at the Source Forge. These items use temporary sprites and provisional stats. See [the sprite handoff](docs/v1.3-sprites.md) for replacement paths and the remaining ideas.
+
 ## Build
 
 Copy the `OpsecMod` folder into tModLoader's `ModSources` directory, then use **Workshop → Develop Mods → Build + Reload**.

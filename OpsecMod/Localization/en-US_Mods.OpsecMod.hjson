@@ -1,4 +1,8 @@
 Items: {
+  ProtonCore.DisplayName: Proton Core
+  ProtonShield.DisplayName: Proton Shield
+  ProtonStaff.DisplayName: Proton Staff
+  ProtonWings.DisplayName: Proton Wings
 	DebianInstallationMediaStick: {
 		DisplayName: Debian Installation Media Stick
 		Tooltip: Fires a homing Debian missile on swing
