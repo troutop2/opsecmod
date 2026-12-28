@@ -113,3 +113,16 @@ foreach($pair in @(@('Debian',239,132,56),@('Gentoo',161,107,234),@('Nix',65,143
         [ArtRecolor]::Save((Join-Path $ModRoot "Content/Items/$($srcs[$i]).png"),(Join-Path $ModRoot "Content/Items/$($names[$i]).png"),$pair[1],$pair[2],$pair[3])
     }
 }
+
+# Match the chest tile sheet's alpha for Terraria's smart-cursor highlight.
+$source=[System.Drawing.Bitmap]::new((Join-Path $ModRoot 'Content/Tiles/NixChest.png'))
+$highlight=[System.Drawing.Bitmap]::new($source.Width,$source.Height)
+for($y=0;$y -lt $source.Height;$y++) {
+    for($x=0;$x -lt $source.Width;$x++) {
+        $a=$source.GetPixel($x,$y).A
+        if($a -gt 0) { $highlight.SetPixel($x,$y,[System.Drawing.Color]::FromArgb($a,255,255,255)) }
+    }
+}
+$source.Dispose()
+$highlight.Save((Join-Path $ModRoot 'Content/Tiles/NixChest_Highlight.png'),[System.Drawing.Imaging.ImageFormat]::Png)
+$highlight.Dispose()
