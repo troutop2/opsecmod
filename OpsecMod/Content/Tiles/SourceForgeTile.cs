@@ -9,6 +9,8 @@ namespace OpsecMod.Content.Tiles;
 
 public class SourceForgeTile : ModTile
 {
+    public override bool RightClick(int i, int j) => CraftingStationInteraction.Open();
+
     public override void SetStaticDefaults()
     {
         Main.tileFrameImportant[Type] = true;

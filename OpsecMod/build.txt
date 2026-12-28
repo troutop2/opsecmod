@@ -1,4 +1,4 @@
 author = troutop2
 displayName = OPSEC Joke Mod
-version = 1.4.0
+version = 1.4.1
 description = Nix ruins, expanded MX islands, and Gentoo progression.

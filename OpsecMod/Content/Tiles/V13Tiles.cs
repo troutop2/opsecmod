@@ -47,17 +47,21 @@ public class NixCrystalTile : ModTile
 
 public class MXLaboratoryConsole : ModTile
 {
+    public override bool RightClick(int i, int j) => CraftingStationInteraction.Open();
+
     public override void SetStaticDefaults()
     {
         Main.tileFrameImportant[Type] = true;
         TileObjectData.newTile.CopyFrom(TileObjectData.Style3x2);
         TileObjectData.addTile(Type);
-        AdjTiles = new[] { (int)TileID.WorkBenches };
+        AdjTiles = new[] { (int)TileID.WorkBenches, ModContent.TileType<DistributionAltar>() };
         AddMapEntry(new Color(70, 140, 210), CreateMapEntryName());
     }
 }
 public class DistributionAltar : ModTile
 {
+    public override bool RightClick(int i, int j) => CraftingStationInteraction.Open();
+
     public override void SetStaticDefaults()
     {
         Main.tileFrameImportant[Type] = true;
